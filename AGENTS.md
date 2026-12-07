@@ -32,7 +32,8 @@ These are verified against the Kaneo source (`apps/api/src`) and a live instance
 
 - Base path is `/api`. Auth is `Authorization: Bearer <api key>` (the `x-api-key` header also works).
 - `GET /api/column/{projectId}` returns columns sorted by `position`, each with `id`, `slug`, `name`.
-- `POST /api/task/{projectId}` takes `title`, `description` (required, may be empty), `status` (a column **slug**, not an id), `priority` (`no-priority` | `low` | `medium` | `high` | `urgent`) and an optional ISO `dueDate`.
+- `POST /api/task/{projectId}` takes `title`, `description` (required, may be empty), `status` (a column **slug**, not an id), `priority` (`no-priority` | `low` | `medium` | `high` | `urgent`), an optional ISO `dueDate` and an optional `draftAssetIds` array.
+- `POST /api/draft-upload/{projectId}` takes `filename`, `contentType`, `size`, `surface: "description"` and returns `{ key, uploadUrl, headers }`. `PUT` the bytes to `uploadUrl` with exactly the returned `headers` (the URL is presigned, no `Authorization`). `POST /api/draft-upload/{projectId}/finalize` takes the same body plus `key` and returns `{ id, url }`. Kaneo only binds assets that the task description references by URL, and staged assets expire after 24 hours if never attached. The server limit is 10 MB by default (`S3_MAX_IMAGE_UPLOAD_BYTES`); over-limit, empty or missing-content-type uploads return `400`.
 - An unknown project returns `400`, a project in another workspace `403`, an unknown status slug `400`.
 - IDs are opaque mixed-case strings. Never validate them with a numeric or lowercase-only pattern.
 - Errors are JSON `{ "message": "..." }`.
@@ -54,4 +55,3 @@ These are verified against the Kaneo source (`apps/api/src`) and a live instance
 
 - Reading the inbox directly. Mail must be filtered into `IN` by a trusted-sender rule; see the README.
 - Creating IMAP folders automatically.
-- Attachments. Only the plain-text body is used.

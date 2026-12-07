@@ -13,6 +13,12 @@ Every poll the service:
 3. Creates a task in that project:
    - **Title:** the subject.
    - **Description:** the plain-text body (decoded, so base64 and quoted-printable mail works).
+   - **Attachments:** every regular attachment is uploaded through Kaneo's
+     draft-upload flow and referenced from the description, so the task shows
+     the files on its board. Inline images that belong to the HTML body are not
+     uploaded again. An attachment Kaneo refuses (empty, or over the server's
+     upload limit, 10 MB by default) is skipped and noted in the description;
+     the task is still created. A task holds at most 100 attachments.
    - **Due date:** taken from the subject if it contains a `dd-mm-yyyy hh:mm` timestamp, read in the container's `TZ`.
 4. Moves the message:
    - to `OUT` when the task was created;
@@ -49,7 +55,7 @@ Folder paths are joined with the server's own delimiter, so servers that use `.`
 2. Signed in as that user, create an API key under **Settings -> API keys**.
 3. Set it as `KANEO_API_KEY`.
 
-Kaneo rate limits API keys (100 requests per minute by default). Each message costs one request, plus one per distinct project per poll. Messages over the limit get a `429` and are retried on the next poll.
+Kaneo rate limits API keys (100 requests per minute by default). Each message costs one request plus one per distinct project per poll, and two more per attachment (staging and finalizing the upload; the file itself goes straight to storage). Messages over the limit get a `429` and are retried on the next poll.
 
 ## Configuration
 

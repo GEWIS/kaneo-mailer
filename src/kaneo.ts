@@ -6,12 +6,32 @@ export interface Column {
   position: number;
 }
 
+export interface AttachmentUpload {
+  filename: string;
+  contentType: string;
+  size: number;
+}
+
+/** Presigned upload issued by the draft-upload endpoint. */
+export interface StagedUpload {
+  key: string;
+  uploadUrl: string;
+  headers: Record<string, string>;
+}
+
+export interface Asset {
+  id: string;
+  url: string;
+}
+
 export interface CreateTaskInput {
   title: string;
   description: string;
   /** Slug of the target column. */
   status: string;
   dueDate?: string;
+  /** Ids of assets finalized via the draft-upload flow; Kaneo binds them to the task. */
+  draftAssetIds?: string[];
 }
 
 export interface Task {
@@ -62,6 +82,52 @@ export class KaneoClient {
       status: input.status,
       priority: 'no-priority',
       ...(input.dueDate ? { dueDate: input.dueDate } : {}),
+      ...(input.draftAssetIds?.length ? { draftAssetIds: input.draftAssetIds } : {}),
+    });
+  }
+
+  /** Issues a presigned upload for a task attachment that is not yet on a task. */
+  stageAssetUpload(projectId: string, upload: AttachmentUpload): Promise<StagedUpload> {
+    return this.request<StagedUpload>('POST', `/draft-upload/${encodeURIComponent(projectId)}`, {
+      filename: upload.filename,
+      contentType: upload.contentType,
+      size: upload.size,
+      surface: 'description',
+    });
+  }
+
+  /**
+   * PUTs the bytes to the presigned URL. The URL carries the authorization,
+   * so only the headers Kaneo signed for are sent.
+   */
+  async uploadAssetBytes(staged: StagedUpload, content: Buffer): Promise<void> {
+    let response: Response;
+    try {
+      response = await this.fetchImpl(staged.uploadUrl, {
+        method: 'PUT',
+        headers: staged.headers,
+        body: content,
+        signal: AbortSignal.timeout(30_000),
+      });
+    } catch (error) {
+      throw new KaneoError(`asset upload failed: ${(error as Error).message}`, 0);
+    }
+    if (!response.ok) {
+      throw new KaneoError(
+        `asset upload returned ${response.status}: ${await errorMessage(response)}`,
+        response.status,
+      );
+    }
+  }
+
+  /** Turns a completed upload into an asset that createTask can reference. */
+  finalizeAssetUpload(projectId: string, upload: AttachmentUpload, key: string): Promise<Asset> {
+    return this.request<Asset>('POST', `/draft-upload/${encodeURIComponent(projectId)}/finalize`, {
+      key,
+      filename: upload.filename,
+      contentType: upload.contentType,
+      size: upload.size,
+      surface: 'description',
     });
   }
 

@@ -1,7 +1,10 @@
 import { KaneoError, type Column, type KaneoClient } from './kaneo';
-import { COLUMN_HEADER, PROJECT_HEADER, type TaskMail } from './message';
+import { COLUMN_HEADER, PROJECT_HEADER, type MailAttachment, type TaskMail } from './message';
 
 export const DEFAULT_COLUMN = 'mail';
+
+/** Kaneo caps a task at 100 attachments. */
+const MAX_ATTACHMENTS = 100;
 
 export type Outcome =
   { state: 'accepted'; taskId: string } | { state: 'rejected'; reason: string } | { state: 'retry'; reason: string };
@@ -45,11 +48,13 @@ export class Processor {
         return { state: 'rejected', reason };
       }
 
+      const { description, draftAssetIds } = await this.attach(mail.projectId, mail.description, mail.attachments);
       const task = await this.kaneo.createTask(mail.projectId, {
         title: mail.title,
-        description: mail.description,
+        description,
         status: column.slug,
         ...(mail.dueDate ? { dueDate: mail.dueDate } : {}),
+        ...(draftAssetIds.length > 0 ? { draftAssetIds } : {}),
       });
       return { state: 'accepted', taskId: task.id };
     } catch (error) {
@@ -69,4 +74,56 @@ export class Processor {
     }
     return columns;
   }
+
+  /**
+   * Uploads the mail's attachments and appends them to the description as
+   * `kaneo-attachment` tags, the same markup the Kaneo editor writes. Kaneo
+   * only binds assets that the description references, so the tag (which
+   * carries the asset URL) is not optional.
+   *
+   * A Kaneo 400 (file too large or empty) drops that one attachment and notes
+   * it, so oversize mail still produces a task. Any other KaneoError is a
+   * message-level problem and propagates to the normal accept/reject/retry logic.
+   */
+  private async attach(
+    projectId: string,
+    description: string,
+    attachments: MailAttachment[],
+  ): Promise<{ description: string; draftAssetIds: string[] }> {
+    const lines: string[] = description === '' ? [] : [description];
+    const draftAssetIds: string[] = [];
+
+    for (const attachment of attachments.slice(0, MAX_ATTACHMENTS)) {
+      try {
+        const staged = await this.kaneo.stageAssetUpload(projectId, attachment);
+        await this.kaneo.uploadAssetBytes(staged, attachment.content);
+        const asset = await this.kaneo.finalizeAssetUpload(projectId, attachment, staged.key);
+        draftAssetIds.push(asset.id);
+        lines.push(attachmentTag(asset.url, attachment));
+      } catch (error) {
+        if (!(error instanceof KaneoError) || error.status !== 400) throw error;
+        lines.push(`> ${attachment.filename} could not be attached: ${error.message}`);
+      }
+    }
+
+    if (attachments.length > MAX_ATTACHMENTS) {
+      lines.push(
+        `> ${attachments.length - MAX_ATTACHMENTS} of ${attachments.length} attachments were not attached (limit ${MAX_ATTACHMENTS}).`,
+      );
+    }
+
+    return { description: lines.join('\n\n'), draftAssetIds };
+  }
+}
+
+/** Minimal HTML escaping, since the tag embeds the filename in an attribute. */
+function escapeHtml(value: string): string {
+  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function attachmentTag(url: string, attachment: MailAttachment): string {
+  return (
+    `<kaneo-attachment url="${escapeHtml(url)}" filename="${escapeHtml(attachment.filename)}"` +
+    ` mime-type="${escapeHtml(attachment.contentType)}" size="${attachment.size}" />`
+  );
 }

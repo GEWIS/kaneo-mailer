@@ -44,6 +44,81 @@ describe('KaneoClient', () => {
     expect(JSON.parse(fetchMock.mock.calls[0]![1]?.body as string)).not.toHaveProperty('dueDate');
   });
 
+  it('passes finalized asset ids when creating a task', async () => {
+    const fetchMock = vi.fn<typeof fetch>(() => Promise.resolve(json({ id: 't1' })));
+    const kaneo = new KaneoClient('https://kaneo.example.com/api', 'key', fetchMock);
+    await kaneo.createTask('p1', { title: 'T', description: 'D', status: 'mail', draftAssetIds: ['a1', 'a2'] });
+    expect(JSON.parse(fetchMock.mock.calls[0]![1]?.body as string)).toMatchObject({ draftAssetIds: ['a1', 'a2'] });
+
+    await kaneo.createTask('p1', { title: 'T', description: 'D', status: 'mail' });
+    expect(JSON.parse(fetchMock.mock.calls[1]![1]?.body as string)).not.toHaveProperty('draftAssetIds');
+  });
+
+  it('stages an asset upload', async () => {
+    const { fetchMock, kaneo } = client(
+      json({ key: 'k1', uploadUrl: 'https://s3.example.com/put', headers: { 'Content-Type': 'application/pdf' } }),
+    );
+    const staged = await kaneo.stageAssetUpload('p1', {
+      filename: 'report.pdf',
+      contentType: 'application/pdf',
+      size: 3,
+    });
+
+    expect(staged.uploadUrl).toBe('https://s3.example.com/put');
+    const [url, init] = fetchMock.mock.calls[0]!;
+    expect(url).toBe('https://kaneo.example.com/api/draft-upload/p1');
+    expect(init?.method).toBe('POST');
+    expect(JSON.parse(init?.body as string)).toEqual({
+      filename: 'report.pdf',
+      contentType: 'application/pdf',
+      size: 3,
+      surface: 'description',
+    });
+  });
+
+  it('uploads asset bytes to the presigned URL without credentials', async () => {
+    const { fetchMock, kaneo } = client(new Response(null, { status: 200 }));
+    const staged = {
+      key: 'k1',
+      uploadUrl: 'https://s3.example.com/put',
+      headers: { 'Content-Type': 'application/pdf' },
+    };
+    await kaneo.uploadAssetBytes(staged, Buffer.from('pdf'));
+
+    const [url, init] = fetchMock.mock.calls[0]!;
+    expect(url).toBe('https://s3.example.com/put');
+    expect(init?.method).toBe('PUT');
+    expect(init?.headers).toEqual({ 'Content-Type': 'application/pdf' });
+    expect(init?.body).toEqual(Buffer.from('pdf'));
+  });
+
+  it('finalizes a staged upload', async () => {
+    const { fetchMock, kaneo } = client(json({ id: 'a1', url: 'https://kaneo.example.com/api/asset/a1' }));
+    const asset = await kaneo.finalizeAssetUpload(
+      'p1',
+      { filename: 'report.pdf', contentType: 'application/pdf', size: 3 },
+      'k1',
+    );
+
+    expect(asset).toEqual({ id: 'a1', url: 'https://kaneo.example.com/api/asset/a1' });
+    const [url, init] = fetchMock.mock.calls[0]!;
+    expect(url).toBe('https://kaneo.example.com/api/draft-upload/p1/finalize');
+    expect(JSON.parse(init?.body as string)).toEqual({
+      key: 'k1',
+      filename: 'report.pdf',
+      contentType: 'application/pdf',
+      size: 3,
+      surface: 'description',
+    });
+  });
+
+  it('reports a failed asset upload with its status', async () => {
+    const { kaneo } = client(new Response('Signature mismatch', { status: 403 }));
+    await expect(
+      kaneo.uploadAssetBytes({ key: 'k', uploadUrl: 'https://s3.example.com/put', headers: {} }, Buffer.from('x')),
+    ).rejects.toMatchObject({ status: 403 });
+  });
+
   it('turns error responses into KaneoError with the server message', async () => {
     const { kaneo } = client(json({ message: 'Invalid status "x"' }, 400));
     const error = await kaneo.getColumns('p1').catch((e: unknown) => e);

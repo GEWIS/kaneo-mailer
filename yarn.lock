@@ -695,22 +695,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/mailparser@npm:^3.4.6":
-  version: 3.9.0
-  resolution: "@types/mailparser@npm:3.9.0"
+"@types/mailparser@npm:^3.10.0":
+  version: 3.10.0
+  resolution: "@types/mailparser@npm:3.10.0"
   dependencies:
-    "@types/node": "npm:*"
-    iconv-lite: "npm:^0.6.3"
-  checksum: 10c0/45c6566dd88b0bb3ca98674fe4dc08a8b3f6020f21ce3d215d4809a90c34a609cdc27f962368ccf248c03ec561a470ec524f45a8b3f4b3a26e68773653d9c32a
-  languageName: node
-  linkType: hard
-
-"@types/node@npm:*":
-  version: 26.6.3
-  resolution: "@types/node@npm:26.6.3"
-  dependencies:
-    undici-types: "npm:~8.9.0"
-  checksum: 10c0/51070287167d157d246a5ad83e6ead93aa310bbd9cc880ecd1f244a00c2a31491620f997fbbb6ba4ce164388694827999ec68c1d16c3fb64c1037056e64613c7
+    mailparser: "npm:*"
+  checksum: 10c0/efc33d49da8a1ab7471af53d5c07534d296b8eadbc1533dd2006bfd4e6197e8167aa51f1de6ce36b9f9441ccfa90840930b19a2b24ce94313e3b2f3b34e7d305
   languageName: node
   linkType: hard
 
@@ -2447,15 +2437,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"iconv-lite@npm:^0.6.3":
-  version: 0.6.3
-  resolution: "iconv-lite@npm:0.6.3"
-  dependencies:
-    safer-buffer: "npm:>= 2.1.2 < 3.0.0"
-  checksum: 10c0/98102bc66b33fcf5ac044099d1257ba0b7ad5e3ccd3221f34dd508ab4070edff183276221684e1e0555b145fce0850c9f7d2b60a9fcac50fbb4ea0d6e845a3b1
-  languageName: node
-  linkType: hard
-
 "ignore@npm:^5.2.0":
   version: 5.3.2
   resolution: "ignore@npm:5.3.2"
@@ -2854,7 +2835,7 @@ __metadata:
   dependencies:
     "@gewis/eslint-config-typescript": "npm:^2.4.0"
     "@gewis/prettier-config": "npm:^2.2.2"
-    "@types/mailparser": "npm:^3.4.6"
+    "@types/mailparser": "npm:^3.10.0"
     "@types/node": "npm:^24.19.4"
     "@vitest/coverage-v8": "npm:^5.1.2"
     eslint: "npm:^9.39.0"
@@ -2862,7 +2843,7 @@ __metadata:
     imapflow: "npm:^2.12.2"
     lint-staged: "npm:^17.6.3"
     log4js: "npm:^6.9.1"
-    mailparser: "npm:^3.15.1"
+    mailparser: "npm:^3.15.2"
     prettier: "npm:^3.10.1"
     tsx: "npm:^4.20.0"
     typescript: "npm:~6.0.3"
@@ -3118,9 +3099,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mailparser@npm:^3.15.1":
-  version: 3.15.1
-  resolution: "mailparser@npm:3.15.1"
+"mailparser@npm:*, mailparser@npm:^3.15.2":
+  version: 3.15.2
+  resolution: "mailparser@npm:3.15.2"
   dependencies:
     "@zone-eu/mailsplit": "npm:5.4.31"
     he: "npm:1.2.0"
@@ -3128,10 +3109,10 @@ __metadata:
     htmlparser2: "npm:10.1.0"
     libmime: "npm:5.6.5"
     linkify-it: "npm:6.1.0"
-    nodemailer: "npm:10.6.2"
+    nodemailer: "npm:10.6.3"
     punycode.js: "npm:2.3.1"
     tlds: "npm:1.261.0"
-  checksum: 10c0/cfc063ad94bfe49b049e7f0701f99adbc97acf4135a33dd3e63cfaa8534fba4b27e537f83ef00f3a7e11d443a713a19c740ad0f63c6f5be0dc23fbdfc87e3ab9
+  checksum: 10c0/68547fcf2a39f5f87dd8aed4624bbefdc772df2ac762f973116489cf5789e1350646e1a6c9d66bb38dfede2e59f5b6b5673445308504b26136a1479160828867
   languageName: node
   linkType: hard
 
@@ -3254,10 +3235,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"nodemailer@npm:10.6.2":
-  version: 10.6.2
-  resolution: "nodemailer@npm:10.6.2"
-  checksum: 10c0/10fa68112e6095e76da2591c46ee9af0011004cdd992502d4d31033973709a1049146c4257306911aafbbada52c91540c415d5cce191a8f5ebee028d6a88087d
+"nodemailer@npm:10.6.3":
+  version: 10.6.3
+  resolution: "nodemailer@npm:10.6.3"
+  checksum: 10c0/d9b27e6dadeeaed8418851316be8d7ff59826712c2399cb07ceb89fc70e216d0db7dd801e1ec14ac31f03a1b3beed3d3e9d0489e3283bdc066fd1e6c8fcd95e7
   languageName: node
   linkType: hard
 
@@ -4313,13 +4294,6 @@ __metadata:
   version: 7.24.6
   resolution: "undici-types@npm:7.24.6"
   checksum: 10c0/d9cd8befb643ac904615c280a095ba4240531f6bb4a5e75a22a7483630ca8d3f1016d2ab6ace6ceda1f63b3a2db2fe037fafe121d6917a0187573aa548ff78ca
-  languageName: node
-  linkType: hard
-
-"undici-types@npm:~8.9.0":
-  version: 8.9.0
-  resolution: "undici-types@npm:8.9.0"
-  checksum: 10c0/51c712c20c087368f62c6fc0f2bc49fa76bfe5dec28ff01584bb677ff29b0622569783c02d43e151143808c48c0503f804093bd2c491b10f2a830138034cb451
   languageName: node
   linkType: hard
 

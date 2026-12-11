@@ -19,12 +19,12 @@
   "dependencies": {
     "imapflow": "^2.12.2",
     "log4js": "^6.9.1",
-    "mailparser": "^3.15.1"
+    "mailparser": "^3.15.2"
   },
   "devDependencies": {
     "@gewis/eslint-config-typescript": "^2.4.0",
     "@gewis/prettier-config": "^2.2.2",
-    "@types/mailparser": "^3.4.6",
+    "@types/mailparser": "^3.10.0",
     "@types/node": "^24.19.4",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^9.39.0",

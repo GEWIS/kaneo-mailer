@@ -1095,14 +1095,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@zone-eu/mailsplit@npm:5.4.32":
-  version: 5.4.32
-  resolution: "@zone-eu/mailsplit@npm:5.4.32"
+"@zone-eu/mailsplit@npm:5.4.34":
+  version: 5.4.34
+  resolution: "@zone-eu/mailsplit@npm:5.4.34"
   dependencies:
     libbase64: "npm:1.4.1"
-    libmime: "npm:5.6.5"
+    libmime: "npm:5.6.6"
     libqp: "npm:3.0.2"
-  checksum: 10c0/817946bb169c634635e2e36cd6ebcced50b6aec7f5eb9cc91d08eb4e0c6a72161ab3ac4c22a7a23937b8800a3e9451fd0957d130da933924223c68f62df252dd
+  checksum: 10c0/d8fa2ec3a625cf41318b52b085b0f8cb69950509ee651adf3c560e5ffa14488496277d68c55e59f4445e2fafa9579a8d7ad18290a2f1902fe93b066916198806
   languageName: node
   linkType: hard
 
@@ -2448,6 +2448,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"iconv-lite@npm:0.7.4":
+  version: 0.7.4
+  resolution: "iconv-lite@npm:0.7.4"
+  dependencies:
+    safer-buffer: "npm:>= 2.1.2 < 3.0.0"
+  checksum: 10c0/1bfcc4fcede87d8d786796ee8de8ee75084f405314200d33f3a5dca6214a1ca5c0ec241e410151f639799d55eb3ba9b7eb65f4b067132dec92dfdff5b02a0aa7
+  languageName: node
+  linkType: hard
+
 "ignore@npm:^5.2.0":
   version: 5.3.2
   resolution: "ignore@npm:5.3.2"
@@ -2462,19 +2471,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"imapflow@npm:^2.15.1":
-  version: 2.15.1
-  resolution: "imapflow@npm:2.15.1"
+"imapflow@npm:^2.15.3":
+  version: 2.15.3
+  resolution: "imapflow@npm:2.15.3"
   dependencies:
-    "@zone-eu/mailsplit": "npm:5.4.32"
+    "@zone-eu/mailsplit": "npm:5.4.34"
     encoding-japanese: "npm:2.5.0"
-    iconv-lite: "npm:0.7.3"
+    iconv-lite: "npm:0.7.4"
     libbase64: "npm:1.4.1"
-    libmime: "npm:5.6.5"
+    libmime: "npm:5.6.6"
     libqp: "npm:3.0.2"
     pino: "npm:10.3.1"
     socks: "npm:2.8.11"
-  checksum: 10c0/f0d43d0c8c8a925c4153b9bccd39e82739c5f64e785e9673208ec1df87deb01e0b387c582ef5bc83c78187990ee9f0416cfd0e1d20d2f252154af75e2b8534bd
+  checksum: 10c0/f917eed684f7040745ab02df881987fe51c8ffa7c37f4c9f979a37d1e36fd8691922ded9c7d6a2a0e511cb45fa94dde86f866ea6b1c4f22461be930bdfa51d07
   languageName: node
   linkType: hard
 
@@ -2851,10 +2860,10 @@ __metadata:
     "@vitest/coverage-v8": "npm:^5.1.2"
     eslint: "npm:^9.39.0"
     husky: "npm:^9.1.7"
-    imapflow: "npm:^2.15.1"
+    imapflow: "npm:^2.15.3"
     lint-staged: "npm:^17.7.0"
     log4js: "npm:^6.9.1"
-    mailparser: "npm:^3.15.8"
+    mailparser: "npm:^3.15.17"
     prettier: "npm:^3.10.2"
     tsx: "npm:^4.20.0"
     typescript: "npm:~6.0.3"
@@ -2905,6 +2914,18 @@ __metadata:
     libbase64: "npm:1.4.1"
     libqp: "npm:3.0.2"
   checksum: 10c0/03279121576f52a2e0fcfab38a8bdc51f41f66beed54216c71eae79d1553fde87bcbc0fa1b7b462166a46e403b22490fbfbed2aa82cdaabc728435adb1bb5e63
+  languageName: node
+  linkType: hard
+
+"libmime@npm:5.6.6":
+  version: 5.6.6
+  resolution: "libmime@npm:5.6.6"
+  dependencies:
+    encoding-japanese: "npm:2.5.0"
+    iconv-lite: "npm:0.7.4"
+    libbase64: "npm:1.4.1"
+    libqp: "npm:3.0.2"
+  checksum: 10c0/27be846ad4d20367937a6b8b62fcd7fdc4239b2638995d2899a3a30e94027a6990d156b68876f155c40f2a86482ebf6bbdfd50b7fc6a092aa8c7350c9020c8cd
   languageName: node
   linkType: hard
 
@@ -3044,12 +3065,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"linkify-it@npm:6.1.2":
-  version: 6.1.2
-  resolution: "linkify-it@npm:6.1.2"
+"linkify-it@npm:6.1.3":
+  version: 6.1.3
+  resolution: "linkify-it@npm:6.1.3"
   dependencies:
     uc.micro: "npm:^3.0.0"
-  checksum: 10c0/eb2eba1630d2b514c8e7fa3093f5501c93fea5c948318f5e335bc1c8003d114765a0090d1f69f485e4f286c1ea53b801786ccbbd3501521125875c16a6138a3e
+  checksum: 10c0/45a8ee124270b0367ea85118e09d216f6ab4d78a60062854a697dc0bd892a102206537f95c610905cda0887aa8ff1504c7fb6a336af776c6e300f8014d542b50
   languageName: node
   linkType: hard
 
@@ -3136,20 +3157,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mailparser@npm:^3.15.8":
-  version: 3.15.8
-  resolution: "mailparser@npm:3.15.8"
+"mailparser@npm:^3.15.17":
+  version: 3.15.17
+  resolution: "mailparser@npm:3.15.17"
   dependencies:
-    "@zone-eu/mailsplit": "npm:5.4.32"
+    "@zone-eu/mailsplit": "npm:5.4.34"
     he: "npm:1.2.0"
-    html-to-text: "npm:10.0.1"
-    htmlparser2: "npm:10.1.0"
-    libmime: "npm:5.6.5"
-    linkify-it: "npm:6.1.2"
-    nodemailer: "npm:11.0.1"
+    libmime: "npm:5.6.6"
+    linkify-it: "npm:6.1.3"
+    nodemailer: "npm:11.4.1"
     punycode.js: "npm:2.3.1"
     tlds: "npm:1.261.0"
-  checksum: 10c0/e070bb695f14e2fe3d950c192396d93eb0ceeaabe8b44d913b40f0e54d4fe004472f03b0c28444a9465433fcdce74189f8ac5b324e30501f4ae8df396db0bbc6
+  checksum: 10c0/828a6318f1efd2baef3a1b7011f5de61ae2016a54664ab40c678bc197e7e938371256cbbb81266ee6c32ae604610ca726cbc8964d896807c957ae4f579515c56
   languageName: node
   linkType: hard
 
@@ -3279,10 +3298,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"nodemailer@npm:11.0.1":
-  version: 11.0.1
-  resolution: "nodemailer@npm:11.0.1"
-  checksum: 10c0/1b54ff1c5abb949bd111932449a93f4f9d43fa823ad1733389d636fcdaeb5a8ce2866976d0a3f974ce2bddf34260020fa05f9868fa81e885ce4dff3d3463587b
+"nodemailer@npm:11.4.1":
+  version: 11.4.1
+  resolution: "nodemailer@npm:11.4.1"
+  checksum: 10c0/fae6303a959db93295fc4f8aff395728f31a406f76cf9bb75c530bffba00df624219bfbb690072cc639729bf80f22ceb3c8699216aee4c07e0386424fb1a52b4
   languageName: node
   linkType: hard
 
